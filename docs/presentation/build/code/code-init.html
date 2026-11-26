@@ -1,0 +1,11 @@
+<!DOCTYPE html><html lang="fr"><head><meta charset="utf-8"><style>html,body{margin:0;background:#0d1b2a;}.tab{background:#123044;color:#e0f2fe;padding:14px 20px;font-family:"Segoe UI",sans-serif;font-size:18px;font-weight:650;border-bottom:4px solid #0ea5e9;}pre{margin:0;padding:18px 22px 22px;font-family:Consolas,"Cascadia Mono",monospace;font-size:23px;line-height:1.45;color:#e8eef6;white-space:pre;}.ln{color:#64748b;display:inline-block;width:46px;text-align:right;margin-right:22px;}.kw{color:#7dd3fc;}.fn{color:#fde68a;}.str{color:#86efac;}.cm{color:#94a3b8;}.num{color:#fdba74;}.var{color:#f8fafc;}</style></head><body><div class="tab">includes/init.php</div><pre><span class="ln"> 8</span><span class="fn">session_set_cookie_params</span>(<span class="kw">array</span>(
+<span class="ln"> 9</span>    <span class="str">'lifetime'</span> =&gt; <span class="num">0</span>,
+<span class="ln">10</span>    <span class="str">'path'</span> =&gt; <span class="fn">rtrim</span>(BASE_URL, <span class="str">'/'</span>) . <span class="str">'/'</span>,
+<span class="ln">12</span>    <span class="str">'secure'</span> =&gt; <span class="var">$secureCookie</span>,
+<span class="ln">13</span>    <span class="str">'httponly'</span> =&gt; <span class="kw">true</span>,
+<span class="ln">14</span>    <span class="str">'samesite'</span> =&gt; <span class="str">'Lax'</span>,
+<span class="ln">15</span>));
+<span class="ln">16</span><span class="fn">session_start</span>();
+<span class="ln">19</span><span class="kw">require_once</span> __DIR__ . <span class="str">'/schema.php'</span>;
+<span class="ln">21</span><span class="kw">require_once</span> __DIR__ . <span class="str">'/db.php'</span>;
+<span class="ln">22</span><span class="kw">require_once</span> __DIR__ . <span class="str">'/functions.php'</span>;</pre></body></html>

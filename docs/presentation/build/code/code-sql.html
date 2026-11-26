@@ -1,0 +1,11 @@
+<!DOCTYPE html><html lang="fr"><head><meta charset="utf-8"><style>html,body{margin:0;background:#0d1b2a;}.tab{background:#123044;color:#e0f2fe;padding:14px 20px;font-family:"Segoe UI",sans-serif;font-size:18px;font-weight:650;border-bottom:4px solid #0ea5e9;}pre{margin:0;padding:18px 22px 22px;font-family:Consolas,"Cascadia Mono",monospace;font-size:23px;line-height:1.45;color:#e8eef6;white-space:pre;}.ln{color:#64748b;display:inline-block;width:46px;text-align:right;margin-right:22px;}.kw{color:#7dd3fc;}.fn{color:#fde68a;}.str{color:#86efac;}.cm{color:#94a3b8;}.num{color:#fdba74;}.var{color:#f8fafc;}</style></head><body><div class="tab">includes/functions.php</div><pre><span class="ln">192</span><span class="kw">if</span> (!<span class="kw">empty</span>(<span class="var">$filters</span>[<span class="str">'active_only'</span>])) {
+<span class="ln">193</span>    <span class="var">$sql</span> .= <span class="str">' AND p.is_active = 1'</span>;
+<span class="ln">199</span><span class="kw">if</span> (!<span class="kw">empty</span>(<span class="var">$filters</span>[<span class="str">'category_id'</span>])) {
+<span class="ln">200</span>    <span class="var">$sql</span> .= <span class="str">' AND p.category_id = ?'</span>;
+<span class="ln">201</span>    <span class="var">$params</span>[] = (int) <span class="var">$filters</span>[<span class="str">'category_id'</span>];
+<span class="ln">203</span><span class="kw">if</span> (!<span class="kw">empty</span>(<span class="var">$filters</span>[<span class="str">'q'</span>])) {
+<span class="ln">204</span>    <span class="var">$sql</span> .= <span class="str">' AND (p.name LIKE ? OR p.description LIKE ?)'</span>;
+<span class="ln">206</span>    <span class="var">$params</span>[] = <span class="var">$like</span>;
+<span class="ln">207</span>    <span class="var">$params</span>[] = <span class="var">$like</span>;
+<span class="ln">233</span><span class="var">$stmt</span> = <span class="fn">db</span>()-&gt;<span class="fn">prepare</span>(<span class="var">$sql</span>);
+<span class="ln">234</span><span class="var">$stmt</span>-&gt;<span class="fn">execute</span>(<span class="var">$params</span>);</pre></body></html>

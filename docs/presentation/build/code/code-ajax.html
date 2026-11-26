@@ -1,0 +1,10 @@
+<!DOCTYPE html><html lang="fr"><head><meta charset="utf-8"><style>html,body{margin:0;background:#0d1b2a;}.tab{background:#123044;color:#e0f2fe;padding:14px 20px;font-family:"Segoe UI",sans-serif;font-size:18px;font-weight:650;border-bottom:4px solid #0ea5e9;}pre{margin:0;padding:18px 22px 22px;font-family:Consolas,"Cascadia Mono",monospace;font-size:23px;line-height:1.45;color:#e8eef6;white-space:pre;}.ln{color:#64748b;display:inline-block;width:46px;text-align:right;margin-right:22px;}.kw{color:#7dd3fc;}.fn{color:#fde68a;}.str{color:#86efac;}.cm{color:#94a3b8;}.num{color:#fdba74;}.var{color:#f8fafc;}</style></head><body><div class="tab">assets/js/app.js — extrait</div><pre><span class="ln">24</span>document.<span class="fn">querySelectorAll</span>(<span class="str">'.js-add-to-cart'</span>).<span class="fn">forEach</span>(<span class="fn">function</span>(form) {
+<span class="ln">25</span>    form.<span class="fn">addEventListener</span>(<span class="str">'submit'</span>, <span class="fn">function</span>(event) {
+<span class="ln">26</span>        event.<span class="fn">preventDefault</span>();
+<span class="ln">27</span>        var data = <span class="kw">new</span> <span class="fn">FormData</span>(form);
+<span class="ln">28</span>        <span class="fn">fetch</span>(form.action, {
+<span class="ln">29</span>            method: <span class="str">'POST'</span>,
+<span class="ln">30</span>            headers: { <span class="str">'X-Requested-With'</span>: <span class="str">'XMLHttpRequest'</span> },
+<span class="ln">31</span>            body: data
+<span class="ln">43</span>        <span class="fn">setCartCount</span>(result.json.count);
+<span class="ln">44</span>        <span class="fn">showToast</span>(result.json.message);</pre></body></html>

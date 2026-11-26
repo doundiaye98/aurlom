@@ -1,0 +1,9 @@
+<!DOCTYPE html><html lang="fr"><head><meta charset="utf-8"><style>html,body{margin:0;background:#0d1b2a;}.tab{background:#123044;color:#e0f2fe;padding:14px 20px;font-family:"Segoe UI",sans-serif;font-size:18px;font-weight:650;border-bottom:4px solid #0ea5e9;}pre{margin:0;padding:18px 22px 22px;font-family:Consolas,"Cascadia Mono",monospace;font-size:23px;line-height:1.45;color:#e8eef6;white-space:pre;}.ln{color:#64748b;display:inline-block;width:46px;text-align:right;margin-right:22px;}.kw{color:#7dd3fc;}.fn{color:#fde68a;}.str{color:#86efac;}.cm{color:#94a3b8;}.num{color:#fdba74;}.var{color:#f8fafc;}</style></head><body><div class="tab">includes/functions.php</div><pre><span class="ln">420</span><span class="kw">function</span> <span class="fn">is_admin</span>()
+<span class="ln">422</span>    <span class="var">$user</span> = <span class="fn">current_user</span>();
+<span class="ln">423</span>    <span class="kw">return</span> <span class="var">$user</span> &amp;&amp; <span class="var">$user</span>[<span class="str">'role'</span>] === <span class="str">'admin'</span>;
+<span class="ln">476</span><span class="kw">function</span> <span class="fn">require_admin</span>()
+<span class="ln">478</span>    <span class="kw">if</span> (!<span class="fn">is_logged_in</span>()) {
+<span class="ln">480</span>        <span class="fn">redirect</span>(<span class="str">'login.php'</span>);
+<span class="ln">482</span>    <span class="kw">if</span> (!<span class="fn">is_admin</span>()) {
+<span class="ln">483</span>        <span class="fn">flash_set</span>(<span class="str">'error'</span>, <span class="str">'Accès réservé à l’administrateur.'</span>);
+<span class="ln">484</span>        <span class="fn">redirect</span>(<span class="str">'account.php'</span>);</pre></body></html>

@@ -51,17 +51,13 @@ function aurloum_column_length(PDO $pdo, $table, $column)
 
 function aurloum_ensure_demo_user(PDO $pdo, $name, $email, $password, $role)
 {
-    $stmt = $pdo->prepare('SELECT id, password_hash FROM users WHERE email = ?');
+    $stmt = $pdo->prepare('SELECT id FROM users WHERE email = ?');
     $stmt->execute(array($email));
     $row = $stmt->fetch(PDO::FETCH_ASSOC);
-    if ($row && password_verify($password, $row['password_hash'])) {
+    if ($row) {
         return;
     }
     $hash = password_hash($password, PASSWORD_DEFAULT);
-    if ($row) {
-        $pdo->prepare('UPDATE users SET password_hash = ?, name = ? WHERE id = ?')->execute(array($hash, $name, $row['id']));
-        return;
-    }
     $pdo->prepare('INSERT INTO users (name, email, password_hash, role) VALUES (?, ?, ?, ?)')->execute(array($name, $email, $hash, $role));
 }
 
@@ -214,7 +210,6 @@ function aurloum_migrate()
     }
 
     aurloum_ensure_demo_user($pdo, 'Administrateur', DEFAULT_ADMIN_EMAIL, DEFAULT_ADMIN_PASS, 'admin');
-    aurloum_ensure_demo_user($pdo, 'Client démo', DEFAULT_USER_EMAIL, DEFAULT_USER_PASS, 'user');
 
     $catCount = (int) $pdo->query('SELECT COUNT(*) FROM categories')->fetchColumn();
     if ($catCount === 0) {
@@ -367,41 +362,6 @@ function aurloum_seed_vitrine_and_reviews(PDO $pdo)
         foreach ($ids as $pid) {
             $mark->execute(array($pid));
         }
-    }
-
-    $reviewCount = (int) $pdo->query('SELECT COUNT(*) FROM reviews')->fetchColumn();
-    if ($reviewCount > 0) {
-        return;
-    }
-
-    $userStmt = $pdo->prepare('SELECT id FROM users WHERE email = ?');
-    $userStmt->execute(array(DEFAULT_USER_EMAIL));
-    $userId = $userStmt->fetchColumn();
-    if (!$userId) {
-        return;
-    }
-
-    $products = $pdo->query('SELECT id, name FROM products ORDER BY id ASC')->fetchAll();
-    $byName = array();
-    foreach ($products as $row) {
-        $byName[$row['name']] = (int) $row['id'];
-    }
-
-    $samples = array(
-        array('Dell Latitude 5420', 5, 'Reçu propre, batterie correcte, nickel pour le télétravail.'),
-        array('Lenovo ThinkPad T14', 4, 'Clavier au top. Léger bruit de ventilateur, mais très bon rapport qualité/prix.'),
-        array('HP 15s i5 16 Go', 5, 'Neuf, déballé en boutique. Parfait pour les cours.'),
-        array('Écran Dell 24" Full HD', 4, 'Dalle nette, quelques micro-rayures invisibles à l’usage.'),
-        array('SSD NVMe 1 To', 5, 'Installé en 10 minutes, le PC a une autre vie.'),
-    );
-    $ins = $pdo->prepare(
-        'INSERT INTO reviews (product_id, user_id, rating, comment, is_published) VALUES (?, ?, ?, ?, 1)'
-    );
-    foreach ($samples as $row) {
-        if (empty($byName[$row[0]])) {
-            continue;
-        }
-        $ins->execute(array($byName[$row[0]], $userId, $row[1], $row[2]));
     }
 }
 

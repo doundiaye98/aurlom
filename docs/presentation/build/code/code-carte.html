@@ -1,0 +1,11 @@
+<!DOCTYPE html><html lang="fr"><head><meta charset="utf-8"><style>html,body{margin:0;background:#0d1b2a;}.tab{background:#123044;color:#e0f2fe;padding:14px 20px;font-family:"Segoe UI",sans-serif;font-size:18px;font-weight:650;border-bottom:4px solid #0ea5e9;}pre{margin:0;padding:18px 22px 22px;font-family:Consolas,"Cascadia Mono",monospace;font-size:23px;line-height:1.45;color:#e8eef6;white-space:pre;}.ln{color:#64748b;display:inline-block;width:46px;text-align:right;margin-right:22px;}.kw{color:#7dd3fc;}.fn{color:#fde68a;}.str{color:#86efac;}.cm{color:#94a3b8;}.num{color:#fdba74;}.var{color:#f8fafc;}</style></head><body><div class="tab">includes/product-card.php — extrait</div><pre><span class="ln"> 2</span>&lt;a href=<span class="str">"product.php?id=..."</span> class=<span class="str">"product-card-image"</span>&gt;
+<span class="ln"> 5</span>    &lt;span class=<span class="str">"condition-badge ..."</span>&gt;
+<span class="ln"> 6</span>        &lt;?php <span class="kw">echo</span> <span class="fn">e</span>(<span class="fn">condition_label</span>(<span class="var">$product</span>[<span class="str">'item_condition'</span>])); ?&gt;
+<span class="ln"> 7</span>    &lt;/span&gt;
+<span class="ln">26</span>&lt;p class=<span class="str">"price"</span>&gt;&lt;?php <span class="kw">echo</span> <span class="fn">e</span>(<span class="fn">format_price</span>(<span class="var">$product</span>[<span class="str">'price'</span>])); ?&gt;&lt;/p&gt;
+<span class="ln">28</span>&lt;form class=<span class="str">"js-add-to-cart"</span> method=<span class="str">"post"</span> action=<span class="str">"cart-action.php"</span>&gt;
+<span class="ln">29</span>    &lt;?php <span class="kw">echo</span> <span class="fn">csrf_field</span>(); ?&gt;
+<span class="ln">30</span>    &lt;input type=<span class="str">"hidden"</span> name=<span class="str">"action"</span> value=<span class="str">"add"</span>&gt;
+<span class="ln">31</span>    &lt;input type=<span class="str">"hidden"</span> name=<span class="str">"product_id"</span> value=<span class="str">"&lt;?php echo (int) $product['id']; ?&gt;"</span>&gt;
+<span class="ln">33</span>    &lt;button type=<span class="str">"submit"</span>&gt;Ajouter&lt;/button&gt;
+<span class="ln">36</span>&lt;/form&gt;</pre></body></html>

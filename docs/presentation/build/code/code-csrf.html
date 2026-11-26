@@ -1,0 +1,11 @@
+<!DOCTYPE html><html lang="fr"><head><meta charset="utf-8"><style>html,body{margin:0;background:#0d1b2a;}.tab{background:#123044;color:#e0f2fe;padding:14px 20px;font-family:"Segoe UI",sans-serif;font-size:18px;font-weight:650;border-bottom:4px solid #0ea5e9;}pre{margin:0;padding:18px 22px 22px;font-family:Consolas,"Cascadia Mono",monospace;font-size:23px;line-height:1.45;color:#e8eef6;white-space:pre;}.ln{color:#64748b;display:inline-block;width:46px;text-align:right;margin-right:22px;}.kw{color:#7dd3fc;}.fn{color:#fde68a;}.str{color:#86efac;}.cm{color:#94a3b8;}.num{color:#fdba74;}.var{color:#f8fafc;}</style></head><body><div class="tab">includes/functions.php</div><pre><span class="ln"> 2</span><span class="kw">function</span> <span class="fn">e</span>(<span class="var">$value</span>)
+<span class="ln"> 4</span>    <span class="kw">return</span> <span class="fn">htmlspecialchars</span>((string) <span class="var">$value</span>, ENT_QUOTES, <span class="str">'UTF-8'</span>);
+<span class="ln">29</span><span class="kw">function</span> <span class="fn">csrf_token</span>()
+<span class="ln">31</span>    <span class="kw">if</span> (<span class="kw">empty</span>(<span class="var">$_SESSION</span>[<span class="str">'csrf_token'</span>])) {
+<span class="ln">32</span>        <span class="var">$_SESSION</span>[<span class="str">'csrf_token'</span>] = <span class="fn">bin2hex</span>(<span class="fn">random_bytes</span>(<span class="num">16</span>));
+<span class="ln">37</span><span class="kw">function</span> <span class="fn">csrf_field</span>()
+<span class="ln">39</span>    <span class="kw">return</span> <span class="str">'&lt;input type="hidden" name="csrf_token" value="'</span> . <span class="fn">e</span>(<span class="fn">csrf_token</span>()) . <span class="str">'"&gt;'</span>;
+<span class="ln">42</span><span class="kw">function</span> <span class="fn">csrf_check</span>()
+<span class="ln">45</span>    <span class="kw">if</span> (!<span class="var">$token</span> || !<span class="fn">hash_equals</span>(<span class="fn">csrf_token</span>(), <span class="var">$token</span>)) {
+<span class="ln">46</span>        <span class="fn">http_response_code</span>(<span class="num">400</span>);
+<span class="ln">47</span>        <span class="fn">exit</span>(<span class="str">'Requête invalide.'</span>);</pre></body></html>

@@ -23,9 +23,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     } elseif (find_user_by_email($values['email'])) {
         $errors[] = 'Un compte existe déjà avec cet email.';
     }
-    if (strlen($pass) < 6) {
-        $errors[] = 'Le mot de passe doit faire au moins 6 caractères.';
-    }
+    $errors = array_merge($errors, password_policy_errors($pass));
     if ($pass !== $pass2) {
         $errors[] = 'Les mots de passe ne correspondent pas.';
     }
@@ -71,11 +69,12 @@ include __DIR__ . '/includes/header.php';
                 </div>
                 <div class="mb-3">
                     <label class="form-label" for="password">Mot de passe</label>
-                    <input class="form-control" type="password" id="password" name="password" required minlength="6">
+                    <input class="form-control" type="password" id="password" name="password" required minlength="12" maxlength="72" autocomplete="new-password">
+                    <div class="form-text">12 caractères minimum avec majuscule, minuscule, chiffre et caractère spécial.</div>
                 </div>
                 <div class="mb-3">
                     <label class="form-label" for="password2">Confirmer</label>
-                    <input class="form-control" type="password" id="password2" name="password2" required minlength="6">
+                    <input class="form-control" type="password" id="password2" name="password2" required minlength="12" maxlength="72" autocomplete="new-password">
                 </div>
                 <button class="btn btn-primary w-100" type="submit">S’inscrire</button>
                 <p class="small text-center mt-3 mb-0">

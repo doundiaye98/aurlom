@@ -11,11 +11,15 @@ $email = '';
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     csrf_check();
     $email = strtolower(trim(isset($_POST['email']) ? $_POST['email'] : ''));
-    $pass = trim(isset($_POST['password']) ? $_POST['password'] : '');
+    $pass = isset($_POST['password']) ? $_POST['password'] : '';
     $user = $email !== '' ? find_user_by_email($email) : null;
     if (!$user || !password_verify($pass, $user['password_hash'])) {
         $error = 'Email ou mot de passe incorrect.';
     } else {
+        if (password_needs_rehash($user['password_hash'], PASSWORD_DEFAULT)) {
+            $newHash = password_hash($pass, PASSWORD_DEFAULT);
+            db()->prepare('UPDATE users SET password_hash = ? WHERE id = ?')->execute(array($newHash, $user['id']));
+        }
         login_user($user);
         flash_set('success', 'Bonjour ' . $user['name'] . '.');
         redirect_after_login($user);

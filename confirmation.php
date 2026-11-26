@@ -50,7 +50,12 @@ include __DIR__ . '/includes/header.php';
                 <strong><?php echo e(format_price($order['total'])); ?></strong>
             </div>
         </div>
-        <a class="btn btn-primary" href="<?php echo e(url('index.php')); ?>">Retour à la boutique</a>
+        <div class="d-flex flex-wrap gap-2">
+            <a class="btn btn-primary" href="<?php echo e(url('invoice.php?id=' . (int) $order['id'])); ?>">
+                <i class="bi bi-file-earmark-pdf"></i> Télécharger la facture PDF
+            </a>
+            <a class="btn btn-outline-primary" href="<?php echo e(url('index.php')); ?>">Retour à la boutique</a>
+        </div>
     </div>
 </div>
 

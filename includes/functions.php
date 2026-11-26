@@ -504,6 +504,30 @@ function find_user_by_email($email)
     return $stmt->fetch() ?: null;
 }
 
+function password_policy_errors($password)
+{
+    $errors = array();
+    if (mb_strlen($password, 'UTF-8') < 12) {
+        $errors[] = 'Le mot de passe doit contenir au moins 12 caractères.';
+    }
+    if (strlen($password) > 72) {
+        $errors[] = 'Le mot de passe ne doit pas dépasser 72 caractères.';
+    }
+    if (!preg_match('/[a-z]/', $password)) {
+        $errors[] = 'Ajoutez au moins une lettre minuscule.';
+    }
+    if (!preg_match('/[A-Z]/', $password)) {
+        $errors[] = 'Ajoutez au moins une lettre majuscule.';
+    }
+    if (!preg_match('/[0-9]/', $password)) {
+        $errors[] = 'Ajoutez au moins un chiffre.';
+    }
+    if (!preg_match('/[^a-zA-Z0-9]/', $password)) {
+        $errors[] = 'Ajoutez au moins un caractère spécial.';
+    }
+    return $errors;
+}
+
 function admin_count()
 {
     return (int) db()->query("SELECT COUNT(*) FROM users WHERE role = 'admin'")->fetchColumn();

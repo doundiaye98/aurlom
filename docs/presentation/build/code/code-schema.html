@@ -1,0 +1,10 @@
+<!DOCTYPE html><html lang="fr"><head><meta charset="utf-8"><style>html,body{margin:0;background:#0d1b2a;}.tab{background:#123044;color:#e0f2fe;padding:14px 20px;font-family:"Segoe UI",sans-serif;font-size:18px;font-weight:650;border-bottom:4px solid #0ea5e9;}pre{margin:0;padding:18px 22px 22px;font-family:Consolas,"Cascadia Mono",monospace;font-size:23px;line-height:1.45;color:#e8eef6;white-space:pre;}.ln{color:#64748b;display:inline-block;width:46px;text-align:right;margin-right:22px;}.kw{color:#7dd3fc;}.fn{color:#fde68a;}.str{color:#86efac;}.cm{color:#94a3b8;}.num{color:#fdba74;}.var{color:#f8fafc;}</style></head><body><div class="tab">sql/schema.sql</div><pre><span class="ln">11</span>CREATE TABLE <span class="fn">products</span>(
+<span class="ln">12</span>    id INT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
+<span class="ln">13</span>    category_id INT UNSIGNED DEFAULT NULL,
+<span class="ln">14</span>    name <span class="fn">VARCHAR</span>(<span class="num">150</span>) NOT NULL,
+<span class="ln">16</span>    price <span class="fn">DECIMAL</span>(<span class="num">10</span>,<span class="num">2</span>) NOT NULL,
+<span class="ln">18</span>    stock INT UNSIGNED NOT NULL DEFAULT <span class="num">0</span>,
+<span class="ln">19</span>    item_condition <span class="fn">VARCHAR</span>(<span class="num">20</span>) NOT NULL DEFAULT <span class="str">'neuf'</span>,
+<span class="ln">21</span>    is_active <span class="fn">TINYINT</span>(<span class="num">1</span>) NOT NULL DEFAULT <span class="num">1</span>,
+<span class="ln">27</span>    CONSTRAINT fk_products_category
+<span class="ln">28</span>        FOREIGN <span class="fn">KEY</span>(category_id) REFERENCES <span class="fn">categories</span>(id)</pre></body></html>

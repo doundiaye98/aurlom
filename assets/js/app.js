@@ -104,6 +104,71 @@
     window.addEventListener('scroll', onScroll, { passive: true });
     onScroll();
 
+    var cookieBanner = document.getElementById('cookie-banner');
+    var consentCookieName = 'teranga_cookie_consent';
+
+    function getCookie(name) {
+        var prefix = name + '=';
+        var cookies = document.cookie ? document.cookie.split(';') : [];
+        for (var i = 0; i < cookies.length; i++) {
+            var cookie = cookies[i].trim();
+            if (cookie.indexOf(prefix) === 0) {
+                return decodeURIComponent(cookie.substring(prefix.length));
+            }
+        }
+        return '';
+    }
+
+    function showCookieBanner() {
+        if (!cookieBanner) {
+            return;
+        }
+        cookieBanner.hidden = false;
+        cookieBanner.setAttribute('aria-hidden', 'false');
+    }
+
+    function hideCookieBanner() {
+        if (!cookieBanner) {
+            return;
+        }
+        cookieBanner.hidden = true;
+        cookieBanner.setAttribute('aria-hidden', 'true');
+    }
+
+    function saveCookieChoice(choice) {
+        var path = cookieBanner ? cookieBanner.getAttribute('data-cookie-path') : '/';
+        var cookie = consentCookieName + '=' + encodeURIComponent(choice)
+            + '; Max-Age=15552000; Path=' + (path || '/')
+            + '; SameSite=Lax';
+        if (window.location.protocol === 'https:') {
+            cookie += '; Secure';
+        }
+        document.cookie = cookie;
+        hideCookieBanner();
+    }
+
+    document.querySelectorAll('[data-cookie-choice]').forEach(function (button) {
+        button.addEventListener('click', function () {
+            saveCookieChoice(button.getAttribute('data-cookie-choice') || 'refused');
+        });
+    });
+
+    document.querySelectorAll('[data-manage-cookies]').forEach(function (button) {
+        button.addEventListener('click', function () {
+            showCookieBanner();
+            var firstChoice = cookieBanner && cookieBanner.querySelector('[data-cookie-choice]');
+            if (firstChoice) {
+                firstChoice.focus();
+            }
+        });
+    });
+
+    if (!getCookie(consentCookieName)) {
+        showCookieBanner();
+    } else {
+        hideCookieBanner();
+    }
+
     var cards = document.querySelectorAll('.js-product-card');
     if (!cards.length) {
         return;

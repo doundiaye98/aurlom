@@ -1,0 +1,11 @@
+<!DOCTYPE html><html lang="fr"><head><meta charset="utf-8"><style>html,body{margin:0;background:#0d1b2a;}.tab{background:#123044;color:#e0f2fe;padding:14px 20px;font-family:"Segoe UI",sans-serif;font-size:18px;font-weight:650;border-bottom:4px solid #0ea5e9;}pre{margin:0;padding:18px 22px 22px;font-family:Consolas,"Cascadia Mono",monospace;font-size:23px;line-height:1.45;color:#e8eef6;white-space:pre;}.ln{color:#64748b;display:inline-block;width:46px;text-align:right;margin-right:22px;}.kw{color:#7dd3fc;}.fn{color:#fde68a;}.str{color:#86efac;}.cm{color:#94a3b8;}.num{color:#fdba74;}.var{color:#f8fafc;}</style></head><body><div class="tab">checkout.php — extrait</div><pre><span class="ln">51</span><span class="var">$pdo</span>-&gt;<span class="fn">beginTransaction</span>();
+<span class="ln">59</span><span class="var">$stmt</span> = <span class="var">$pdo</span>-&gt;<span class="fn">prepare</span>(<span class="str">'INSERT INTO orders (...) VALUES (?, ?, ...)'</span>);
+<span class="ln">70</span><span class="var">$orderId</span> = (int) <span class="var">$pdo</span>-&gt;<span class="fn">lastInsertId</span>();
+<span class="ln">73</span><span class="var">$stockStmt</span> = <span class="var">$pdo</span>-&gt;<span class="fn">prepare</span>(
+<span class="ln">74</span>    <span class="str">'UPDATE products SET stock = stock - ? WHERE id = ? AND stock &gt;= ?'</span>);
+<span class="ln">83</span><span class="var">$stockStmt</span>-&gt;<span class="fn">execute</span>(<span class="kw">array</span>(<span class="var">$item</span>[<span class="str">'qty'</span>], <span class="var">$item</span>[<span class="str">'product'</span>][<span class="str">'id'</span>], <span class="var">$item</span>[<span class="str">'qty'</span>]));
+<span class="ln">84</span><span class="kw">if</span> (<span class="var">$stockStmt</span>-&gt;<span class="fn">rowCount</span>() !== <span class="num">1</span>) {
+<span class="ln">85</span>    <span class="kw">throw</span> <span class="kw">new</span> <span class="fn">Exception</span>(<span class="str">'Stock insuffisant'</span>);
+<span class="ln">89</span><span class="var">$pdo</span>-&gt;<span class="fn">commit</span>();
+<span class="ln">90</span><span class="fn">cart_clear</span>();
+<span class="ln">93</span><span class="var">$pdo</span>-&gt;<span class="fn">rollBack</span>();</pre></body></html>
